@@ -46,12 +46,12 @@ from scientific_toolkit.vectors import (
 a = np.array([1.0, 2.0, 3.0])
 b = np.array([4.0, 5.0, 6.0])
 
-sum_vector = vector_add(a, b)             # [5.0, 7.0, 9.0]
-difference = vector_subtract(a, b)        # [-3.0, -3.0, -3.0]
-magnitude = vector_magnitude(a)           # sqrt(14)
+sum_vector = vector_add(a, b)  # [5.0, 7.0, 9.0]
+difference = vector_subtract(a, b)  # [-3.0, -3.0, -3.0]
+magnitude = vector_magnitude(a)  # sqrt(14)
 unit_vector = vector_normalize(a)
-dot = dot_product(a, b)                   # 32.0
-cross = cross_product(a, b)               # [-3.0, 6.0, -3.0]
+dot = dot_product(a, b)  # 32.0
+cross = cross_product(a, b)  # [-3.0, 6.0, -3.0]
 ```
 
 ### Vector operations

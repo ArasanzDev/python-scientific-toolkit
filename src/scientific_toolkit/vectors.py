@@ -3,15 +3,16 @@ from collections.abc import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-FloatVector = NDArray[np.float64]
+type FloatVector = NDArray[np.float64]
+type VectorInput = Sequence[float] | NDArray[np.generic]
 
 
-def _as_vector(values: Sequence[float] | NDArray) -> FloatVector:
+def _as_vector(values: VectorInput) -> FloatVector:
     """Convert input into a one-dimensional float vector."""
     try:
         vector = np.asarray(values, dtype=np.float64)
     except (TypeError, ValueError) as e:
-        raise ValueError(f"Cannot convert input to a float vector: {e}")
+        raise ValueError(f"Cannot convert input to a float vector: {e}") from e
 
     if vector.ndim != 1:
         raise ValueError(f"Input must be one-dimensional, got {vector.ndim} dimensions.")
@@ -28,7 +29,7 @@ def _validate_same_shape(a: FloatVector, b: FloatVector) -> None:
         raise ValueError(f"Vectors must have the same shape, got {a.shape} and {b.shape}.")
 
 
-def vector_add(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) -> FloatVector:
+def vector_add(a: VectorInput, b: VectorInput) -> FloatVector:
     """Return the element-wise sum of two vectors."""
     vector_a = _as_vector(a)
     vector_b = _as_vector(b)
@@ -38,7 +39,7 @@ def vector_add(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) -> Fl
     return vector_a + vector_b
 
 
-def vector_subtract(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) -> FloatVector:
+def vector_subtract(a: VectorInput, b: VectorInput) -> FloatVector:
     """Return the element-wise difference of two vectors."""
     vector_a = _as_vector(a)
     vector_b = _as_vector(b)
@@ -48,14 +49,14 @@ def vector_subtract(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) 
     return vector_a - vector_b
 
 
-def vector_magnitude(a: Sequence[float] | NDArray) -> float:
+def vector_magnitude(a: VectorInput) -> float:
     """Return the magnitude (Euclidean norm) of a vector."""
     vector_a = _as_vector(a)
 
     return np.linalg.norm(vector_a)
 
 
-def vector_normalize(a: Sequence[float] | NDArray) -> FloatVector:
+def vector_normalize(a: VectorInput) -> FloatVector:
     """Return the normalized (unit) vector."""
     vector_a = _as_vector(a)
     magnitude = vector_magnitude(vector_a)
@@ -66,7 +67,7 @@ def vector_normalize(a: Sequence[float] | NDArray) -> FloatVector:
     return vector_a / magnitude
 
 
-def dot_product(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) -> float:
+def dot_product(a: VectorInput, b: VectorInput) -> float:
     """Return the dot product of two vectors."""
     vector_a = _as_vector(a)
     vector_b = _as_vector(b)
@@ -76,7 +77,7 @@ def dot_product(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) -> f
     return float(np.dot(vector_a, vector_b))
 
 
-def cross_product(a: Sequence[float] | NDArray, b: Sequence[float] | NDArray) -> FloatVector:
+def cross_product(a: VectorInput, b: VectorInput) -> FloatVector:
     """Return the cross product of two 3D vectors."""
     vector_a = _as_vector(a)
     vector_b = _as_vector(b)
