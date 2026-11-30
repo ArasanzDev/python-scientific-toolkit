@@ -16,6 +16,8 @@ dev = [
     "hypothesis",
     "ruff",
     "mypy",
+    "jupyterlab>=4.6.6",
+    "ipykernel>=7.4.0",
 ]
 
 [build-system]

@@ -1,7 +1,6 @@
 import numpy as np
 import pytest
 
-
 from scientific_toolkit.vectors import (
     cross_product,
     dot_product,
@@ -106,3 +105,39 @@ def test_vector_add_does_not_modify_inputs():
 
     np.testing.assert_array_equal(a, a_copy)
     np.testing.assert_array_equal(b, b_copy)
+
+
+def test_vector_add_is_commutative():
+    a = np.array([1, 2, 3])
+    b = np.array([4, 5, 6])
+
+    result1 = vector_add(a, b)
+    result2 = vector_add(b, a)
+
+    np.testing.assert_allclose(result1, result2)
+
+
+def test_cross_product_is_anti_commutative():
+    a = np.array([1, 0, 0])
+    b = np.array([0, 1, 0])
+
+    result1 = cross_product(a, b)
+    result2 = cross_product(b, a)
+
+    np.testing.assert_allclose(result1, -result2)
+
+
+def test_dot_product_with_itself_returns_magnitude_squared():
+    a = np.array([3, 4, 0])
+    result = dot_product(a, a)
+
+    expected = vector_magnitude(a) ** 2
+    assert result == pytest.approx(expected)
+
+
+def test_vector_normalize_returns_unit_vector():
+    a = np.array([3, 4, 0])
+    normalized = vector_normalize(a)
+
+    magnitude = vector_magnitude(normalized)
+    assert magnitude == pytest.approx(1.0)
