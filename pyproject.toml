@@ -1,0 +1,38 @@
+[project]
+name = "scientific-toolkit"
+version = "0.1.0"
+description = "Scientific computing toolkit for astrophysics"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "astropy",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "hypothesis",
+    "ruff",
+    "mypy",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
